@@ -1,9 +1,9 @@
-# Generated on Wed Dec 16 09:04:16 2026 UTC
+# Generated on Wed Dec 16 12:10:35 2026 UTC
 /ipv6 firewall address-list
-add list=cloudflare-ips-v6 address=2400:cb00::/32
-add list=cloudflare-ips-v6 address=2606:4700::/32
-add list=cloudflare-ips-v6 address=2803:f800::/32
-add list=cloudflare-ips-v6 address=2405:b500::/32
-add list=cloudflare-ips-v6 address=2405:8100::/32
-add list=cloudflare-ips-v6 address=2a06:98c0::/29
-add list=cloudflare-ips-v6 address=2c0f:f248::/32
+add list=Cloudflare-IPs-v6 address=2400:cb00::/32
+add list=Cloudflare-IPs-v6 address=2606:4700::/32
+add list=Cloudflare-IPs-v6 address=2803:f800::/32
+add list=Cloudflare-IPs-v6 address=2405:b500::/32
+add list=Cloudflare-IPs-v6 address=2405:8100::/32
+add list=Cloudflare-IPs-v6 address=2a06:98c0::/29
+add list=Cloudflare-IPs-v6 address=2c0f:f248::/32
