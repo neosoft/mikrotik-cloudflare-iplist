@@ -18,8 +18,8 @@ Cloudflare does not change these IPs often, but GitHub Actions will run at 8am U
 
 - Download **install.rsc** and/or **install-v6.rsc** and upload them to your Mikrotik Router
 - Run `/import file-name=install.rsc` and/or `/import file-name=install-v6.rsc` from the Mikrotik terminal
-- `d3-cloudflare-download` and `d3-cloudflare-replace` will now be added to your Scripts
-- `d3-cf-dl` and `d3-cf-rp` will be added to the Scheduler
+- `download-cloudflare-ips` and `replace-cloudflare-ips` will now be added to your Scripts
+- `download-cloudflare-ips` and `replace-cloudflare-ips` will be added to the Scheduler
 - By default, the download script will run everyday at 00:05:00 and the replace script at 00:10:00. Adjust the frequency and time as needed
 
 ### Manual Way
@@ -27,13 +27,17 @@ Cloudflare does not change these IPs often, but GitHub Actions will run at 8am U
 Adjust for `cloudflare-ips-v4.rsc` and/or `cloudflare-ips-v6.rsc` depending on what you need, manually create both scripts, and add the schedule.
 
 - Manually create the download script
-  `:log info "Download Cloudflare IP list";
-/tool fetch url="https://raw.githubusercontent.com/Davie3/mikrotik-cloudflare-iplist/main/cloudflare-ips-v4.rsc" mode=https check-certificate=yes-without-crl dst-path=cloudflare-ips-v4.rsc;`
+```
+:log info "Download Cloudflare IP list";
+/tool fetch url="https://raw.githubusercontent.com/neosoft/mikrotik-cloudflare-iplist/main/cloudflare-ips-v4.rsc" mode=https check-certificate=yes-without-crl dst-path=cloudflare-ips-v4.rsc;
+```
 - Manually create the replace script
-  `:log info "Remove current Cloudflare IPs";
+```
+:log info "Remove current Cloudflare IPs";
 /ip firewall address-list remove [find where list="cloudflare-ips"];
 :log info "Import newest Cloudflare IPs";
-/import file-name=cloudflare-ips-v4.rsc;`
+/import file-name=cloudflare-ips-v4.rsc;
+```
 - Schedule a job for both scripts making sure the download script runs a few minutes before the replace script
 
 ## Hardening

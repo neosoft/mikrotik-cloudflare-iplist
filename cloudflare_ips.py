@@ -41,7 +41,7 @@ def write_rsc(networks, output_file, list_name, header):
 def generate_rsc(url, output_file):
     is_v6 = "v6" in url.lower()
     family = ipaddress.IPv6Network if is_v6 else ipaddress.IPv4Network
-    list_name = "cloudflare-ips-v6" if is_v6 else "cloudflare-ips"
+    list_name = "Cloudflare-IPs-v6" if is_v6 else "Cloudflare-IPs"
     header = "/ipv6 firewall address-list" if is_v6 else "/ip firewall address-list"
     min_entries = MIN_ENTRIES_V6 if is_v6 else MIN_ENTRIES_V4
 

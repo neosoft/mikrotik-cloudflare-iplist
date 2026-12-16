@@ -2,8 +2,7 @@ name: update_iplists
 
 on:
   schedule:
-    - cron: "0 08 * * *" # 8:00 AM Coordinated Universal Time (UTC) / 12:00 AM Pacific Time (PT)
-    - cron: "0 20 * * *" # 8:00 PM Coordinated Universal Time (UTC) / 12:00 PM Pacific Time (PT)
+    - cron: "0 20 * * *" # 20:00 Coordinated Universal Time (UTC)
   workflow_dispatch:
 
 permissions: {}
@@ -44,7 +43,7 @@ jobs:
           for f in cloudflare-ips-v4.rsc cloudflare-ips-v6.rsc; do
             test -s "$f" || { echo "::error::$f is missing or empty"; exit 1; }
             head -n1 "$f" | grep -q "^# Generated on " || { echo "::error::$f missing header"; exit 1; }
-            grep -qE "^add list=cloudflare-ips(-v6)? address=" "$f" || { echo "::error::$f has no address-list entries"; exit 1; }
+            grep -qE "^add list=Cloudflare-IPs(-v6)? address=" "$f" || { echo "::error::$f has no address-list entries"; exit 1; }
           done
 
       - name: Commit .rsc Files
