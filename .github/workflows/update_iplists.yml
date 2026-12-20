@@ -2,8 +2,7 @@ name: update_iplists
 
 on:
   schedule:
-    - cron: "0 08 * * *" # 8:00 AM Coordinated Universal Time (UTC) / 12:00 AM Pacific Time (PT)
-    - cron: "0 20 * * *" # 8:00 PM Coordinated Universal Time (UTC) / 12:00 PM Pacific Time (PT)
+    - cron: "0 20 * * *" # 20:00 Coordinated Universal Time (UTC)
   workflow_dispatch:
 
 permissions: {}
@@ -19,15 +18,15 @@ jobs:
       contents: write
     steps:
       - name: Clone Project
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
 
       - name: Setup Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        uses: actions/setup-python@v7.1.0 # v7.1.0
         with:
-          python-version: "3.12"
+          python-version: "3.15"
           cache: pip
 
       - name: Install Python Packages
@@ -60,7 +59,7 @@ jobs:
           fi
 
       - name: Push Changes
-        uses: ad-m/github-push-action@881a6320fdb16eb5318c5054f31c218aec2b324c # v1.3.0
+        uses: ad-m/github-push-action@v1.3.0 # v1.3.0
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           branch: main

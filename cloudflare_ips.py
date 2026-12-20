@@ -28,7 +28,7 @@ def fetch_and_validate(url, family):
                 f"Wrong address family from {url}: got {network!r}, expected {family.__name__}"
             )
         networks.append(network)
-    return networks
+    return sorted(networks)
 
 
 def write_rsc(networks, output_file, list_name, header):

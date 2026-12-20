@@ -4,9 +4,9 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
-      day: "saturday"
-      time: "07:00"
-      timezone: "America/Los_Angeles"
+      day: "monday"
+      time: "09:00"
+      timezone: "Europe/Bucharest"
     labels:
       - "actions"
     cooldown:
@@ -16,9 +16,9 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
-      day: "saturday"
-      time: "07:00"
-      timezone: "America/Los_Angeles"
+      day: "monday"
+      time: "09:00"
+      timezone: "Europe/Bucharest"
     labels:
       - "dependencies"
     cooldown:
